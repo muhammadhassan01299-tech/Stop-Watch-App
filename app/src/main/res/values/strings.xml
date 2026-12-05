@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Wali Stopwatch</string>
+    <string name="widget_brand_label">WALI STOPWATCH</string>
+    <string name="default_time_zero">00:00:00.00</string>
+    <string name="status_ready">READY</string>
+    <string name="action_start">START</string>
+    <string name="action_reset">RESET</string>
+    <string name="action_lap">LAP</string>
+    <string name="timer_alarm_title">Countdown Complete</string>
+    <string name="widget_description">Control Wali Stopwatch directly from your home screen.</string>
+    <string name="qs_tile_label">Wali Chrono</string>
+</resources>

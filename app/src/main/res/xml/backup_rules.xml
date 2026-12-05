@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Back up only saved history/presets (Room database). The DataStore file also holds monotonic clock
+     anchors (SystemClock.elapsedRealtime), which are invalid on another device or after a reboot. -->
+<full-backup-content>
+    <include domain="database" path="wali_stopwatch.db" />
+</full-backup-content>

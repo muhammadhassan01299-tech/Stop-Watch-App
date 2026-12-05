@@ -1,0 +1,6 @@
+{
+  "name": "Wali Stopwatch",
+  "description": "Futuristic sci-fi stopwatch and countdown timer with precision lap analytics, session history, home screen widget, and quick settings tile.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
