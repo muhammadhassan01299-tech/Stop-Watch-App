@@ -29,16 +29,24 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Show SDK location (debugging aid)
+      # GitHub's ubuntu runner already has the Android SDK. We do NOT use android-actions/setup-android
+      # because it tries to install the obsolete "tools" package and fails. We only accept licenses
+      # and install platform-tools; Gradle/AGP downloads the exact platform + build-tools it needs.
+      - name: Prepare Android SDK
         run: |
-          echo "ANDROID_HOME=$ANDROID_HOME"
-          ls "$ANDROID_HOME" || true
+          set -eu
+          echo "ANDROID_HOME=${ANDROID_HOME:-unset}"
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$SDKMANAGER" || { echo "sdkmanager not found at $SDKMANAGER"; ls "$SDK_ROOT" "$SDK_ROOT/cmdline-tools" || true; exit 1; }
+          set +o pipefail
+          yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses > /dev/null || true
+          set -o pipefail
+          "$SDKMANAGER" --sdk_root="$SDK_ROOT" "platform-tools"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          ls "$SDK_ROOT/licenses"
 
-      # compileSdk is 36.1 (see app/build.gradle.kts). Gradle/AGP downloads the exact platform and
-      # build-tools it needs because setup-android has already accepted the SDK licenses.
       # The project ships without gradlew/gradle-wrapper.jar, so install the Gradle version pinned in
       # gradle/wrapper/gradle-wrapper.properties directly.
       - name: Set up Gradle
